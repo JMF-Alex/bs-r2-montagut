@@ -1,13 +1,35 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import DeleteModal from './components/DeleteModal.jsx'
 import Filters from './components/Filters.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
 
+const STORAGE_KEY = 'tasks'
+
+function loadTasks() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    if (!Array.isArray(saved)) return []
+    return saved.filter((task) =>
+      typeof task?.title === 'string' && ['low', 'medium', 'high'].includes(task.priority)
+    )
+  } catch {
+    return []
+  }
+}
+
 export default function App() {
-  const [tasks, setTasks] = useState([])
+  const [tasks, setTasks] = useState(loadTasks)
   const [taskToDelete, setTaskToDelete] = useState(null)
   const [filter, setFilter] = useState('all')
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+    } catch (error) {
+      console.error('Could not save tasks:', error)
+    }
+  }, [tasks])
 
   const pendingCount = tasks.filter((task) => !task.completed).length
   const visibleTasks = tasks.filter((task) =>

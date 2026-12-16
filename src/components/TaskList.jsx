@@ -2,7 +2,7 @@ import TaskItem from './TaskItem.jsx'
 
 export default function TaskList({ tasks, onToggle, onDelete }) {
   if (tasks.length === 0) {
-    return <p className="text-center text-body-secondary mt-4">No tasks yet.</p>
+    return <p className="text-center text-body-secondary mt-4">No tasks to show.</p>
   }
 
   return (

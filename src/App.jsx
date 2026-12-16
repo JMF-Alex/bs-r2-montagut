@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react'
 import DeleteModal from './components/DeleteModal.jsx'
 import Filters from './components/Filters.jsx'
+import SortSelect from './components/SortSelect.jsx'
 import TaskForm from './components/TaskForm.jsx'
 import TaskList from './components/TaskList.jsx'
 
 const STORAGE_KEY = 'tasks'
+
+const priorityOrder = { high: 0, medium: 1, low: 2 }
+
+const comparators = {
+  created: () => 0,
+  dueDate: (a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'),
+  priority: (a, b) => priorityOrder[a.priority] - priorityOrder[b.priority],
+}
 
 function loadTasks() {
   try {
@@ -22,6 +31,7 @@ export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
   const [taskToDelete, setTaskToDelete] = useState(null)
   const [filter, setFilter] = useState('all')
+  const [sortBy, setSortBy] = useState('created')
   const [taskToEdit, setTaskToEdit] = useState(null)
 
   useEffect(() => {
@@ -35,7 +45,7 @@ export default function App() {
   const pendingCount = tasks.filter((task) => !task.completed).length
   const visibleTasks = tasks.filter((task) =>
     filter === 'all' || task.completed === (filter === 'completed')
-  )
+  ).sort(comparators[sortBy])
 
   function addTask(task) {
     setTasks([...tasks, { ...task, id: Date.now(), completed: false }])
@@ -72,6 +82,7 @@ export default function App() {
             onCancel={() => setTaskToEdit(null)}
           />
           <Filters filter={filter} onChange={setFilter} pendingCount={pendingCount} />
+          <SortSelect value={sortBy} onChange={setSortBy} />
           <TaskList tasks={visibleTasks} onToggle={toggleTask} onEdit={setTaskToEdit} onDelete={setTaskToDelete} />
         </div>
       </div>

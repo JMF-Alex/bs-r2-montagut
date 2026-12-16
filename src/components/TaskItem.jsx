@@ -4,7 +4,7 @@ const priorities = {
   high: { label: 'High', badge: 'text-bg-danger' },
 }
 
-export default function TaskItem({ task, onToggle, onDelete }) {
+export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
   const { label, badge } = priorities[task.priority]
 
   return (
@@ -24,6 +24,14 @@ export default function TaskItem({ task, onToggle, onDelete }) {
         </span>
       </label>
       <span className={`badge ${badge}`}>{label}</span>
+      <button
+        type="button"
+        className="btn btn-sm btn-outline-secondary"
+        aria-label={`Edit ${task.title}`}
+        onClick={() => onEdit(task)}
+      >
+        Edit
+      </button>
       <button
         type="button"
         className="btn btn-sm btn-outline-danger"

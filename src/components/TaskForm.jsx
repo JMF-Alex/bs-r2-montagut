@@ -7,10 +7,10 @@ function validateTitle(value) {
   return ''
 }
 
-export default function TaskForm({ onAdd }) {
-  const [title, setTitle] = useState('')
-  const [priority, setPriority] = useState('medium')
-  const [dueDate, setDueDate] = useState('')
+export default function TaskForm({ task, onSave, onCancel }) {
+  const [title, setTitle] = useState(task?.title ?? '')
+  const [priority, setPriority] = useState(task?.priority ?? 'medium')
+  const [dueDate, setDueDate] = useState(task?.dueDate ?? '')
   const [submitted, setSubmitted] = useState(false)
 
   const error = submitted ? validateTitle(title) : ''
@@ -19,7 +19,7 @@ export default function TaskForm({ onAdd }) {
     e.preventDefault()
     setSubmitted(true)
     if (validateTitle(title)) return
-    onAdd({ title: title.trim(), priority, dueDate })
+    onSave({ title: title.trim(), priority, dueDate })
     setTitle('')
     setPriority('medium')
     setDueDate('')
@@ -36,6 +36,7 @@ export default function TaskForm({ onAdd }) {
             className={`form-control${error ? ' is-invalid' : ''}`}
             aria-invalid={!!error}
             aria-describedby={error ? 'titleError' : undefined}
+            autoFocus={!!task}
             placeholder="What needs to be done?"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
@@ -65,8 +66,15 @@ export default function TaskForm({ onAdd }) {
             onChange={(e) => setDueDate(e.target.value)}
           />
         </div>
-        <div className="col-12 d-grid d-md-flex justify-content-md-end">
-          <button type="submit" className="btn btn-primary">Add task</button>
+        <div className="col-12 d-grid d-md-flex justify-content-md-end gap-2">
+          {task && (
+            <button type="button" className="btn btn-outline-secondary" onClick={onCancel}>
+              Cancel
+            </button>
+          )}
+          <button type="submit" className="btn btn-primary">
+            {task ? 'Save changes' : 'Add task'}
+          </button>
         </div>
       </div>
     </form>

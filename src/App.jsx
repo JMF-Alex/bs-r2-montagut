@@ -22,6 +22,7 @@ export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
   const [taskToDelete, setTaskToDelete] = useState(null)
   const [filter, setFilter] = useState('all')
+  const [taskToEdit, setTaskToEdit] = useState(null)
 
   useEffect(() => {
     try {
@@ -46,7 +47,15 @@ export default function App() {
     ))
   }
 
+  function editTask(changes) {
+    setTasks(tasks.map((task) =>
+      task.id === taskToEdit.id ? { ...task, ...changes } : task
+    ))
+    setTaskToEdit(null)
+  }
+
   function deleteTask() {
+    if (taskToEdit?.id === taskToDelete.id) setTaskToEdit(null)
     setTasks(tasks.filter((task) => task.id !== taskToDelete.id))
     setTaskToDelete(null)
   }
@@ -56,9 +65,14 @@ export default function App() {
       <div className="row justify-content-center">
         <div className="col-12 col-md-10 col-lg-8 col-xl-6">
           <h1 className="text-center mb-4">Task Manager</h1>
-          <TaskForm onAdd={addTask} />
+          <TaskForm
+            key={taskToEdit?.id ?? 'new'}
+            task={taskToEdit}
+            onSave={taskToEdit ? editTask : addTask}
+            onCancel={() => setTaskToEdit(null)}
+          />
           <Filters filter={filter} onChange={setFilter} pendingCount={pendingCount} />
-          <TaskList tasks={visibleTasks} onToggle={toggleTask} onDelete={setTaskToDelete} />
+          <TaskList tasks={visibleTasks} onToggle={toggleTask} onEdit={setTaskToEdit} onDelete={setTaskToDelete} />
         </div>
       </div>
       {taskToDelete && (

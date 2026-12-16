@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import TaskForm from './components/TaskForm.jsx'
+import TaskList from './components/TaskList.jsx'
 
 export default function App() {
   const [tasks, setTasks] = useState([])
@@ -14,7 +15,7 @@ export default function App() {
         <div className="col-12 col-md-10 col-lg-8 col-xl-6">
           <h1 className="text-center mb-4">Task Manager</h1>
           <TaskForm onAdd={addTask} />
-          <p className="text-center text-body-secondary mt-4">Tasks created: {tasks.length}</p>
+          <TaskList tasks={tasks} />
         </div>
       </div>
     </main>

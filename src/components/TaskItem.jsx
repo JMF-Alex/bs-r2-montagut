@@ -8,7 +8,7 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
   const { label, badge } = priorities[task.priority]
 
   return (
-    <li className="list-group-item d-flex justify-content-between align-items-center gap-2">
+    <li className="list-group-item d-flex flex-column flex-sm-row align-items-sm-center gap-2">
       <label className="d-flex align-items-center gap-3 flex-grow-1 text-break">
         <input
           type="checkbox"
@@ -23,23 +23,25 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }) {
           )}
         </span>
       </label>
-      <span className={`badge ${badge}`}>{label}</span>
-      <button
-        type="button"
-        className="btn btn-sm btn-outline-secondary"
-        aria-label={`Edit ${task.title}`}
-        onClick={() => onEdit(task)}
-      >
-        Edit
-      </button>
-      <button
-        type="button"
-        className="btn btn-sm btn-outline-danger"
-        aria-label={`Delete ${task.title}`}
-        onClick={() => onDelete(task)}
-      >
-        Delete
-      </button>
+      <div className="d-flex align-items-center gap-2">
+        <span className={`badge ${badge} me-auto`}>{label}</span>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-secondary"
+          aria-label={`Edit ${task.title}`}
+          onClick={() => onEdit(task)}
+        >
+          Edit
+        </button>
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-danger"
+          aria-label={`Delete ${task.title}`}
+          onClick={() => onDelete(task)}
+        >
+          Delete
+        </button>
+      </div>
     </li>
   )
 }

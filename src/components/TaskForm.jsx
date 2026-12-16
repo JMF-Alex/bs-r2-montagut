@@ -7,7 +7,7 @@ function validateTitle(value) {
   return ''
 }
 
-export default function TaskForm() {
+export default function TaskForm({ onAdd }) {
   const [title, setTitle] = useState('')
   const [priority, setPriority] = useState('medium')
   const [dueDate, setDueDate] = useState('')
@@ -19,6 +19,11 @@ export default function TaskForm() {
     e.preventDefault()
     setSubmitted(true)
     if (validateTitle(title)) return
+    onAdd({ title: title.trim(), priority, dueDate })
+    setTitle('')
+    setPriority('medium')
+    setDueDate('')
+    setSubmitted(false)
   }
 
   return (

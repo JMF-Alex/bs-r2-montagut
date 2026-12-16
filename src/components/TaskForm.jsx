@@ -1,12 +1,24 @@
 import { useState } from 'react'
 
+function validateTitle(value) {
+  const trimmed = value.trim()
+  if (!trimmed) return 'Title is required.'
+  if (trimmed.length < 3) return 'Title must be at least 3 characters.'
+  return ''
+}
+
 export default function TaskForm() {
   const [title, setTitle] = useState('')
   const [priority, setPriority] = useState('medium')
   const [dueDate, setDueDate] = useState('')
+  const [submitted, setSubmitted] = useState(false)
+
+  const error = submitted ? validateTitle(title) : ''
 
   function handleSubmit(e) {
     e.preventDefault()
+    setSubmitted(true)
+    if (validateTitle(title)) return
   }
 
   return (
@@ -16,11 +28,14 @@ export default function TaskForm() {
           <label className="form-label" htmlFor="title">Title</label>
           <input
             id="title"
-            className="form-control"
+            className={`form-control${error ? ' is-invalid' : ''}`}
+            aria-invalid={!!error}
+            aria-describedby={error ? 'titleError' : undefined}
             placeholder="What needs to be done?"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
+          {error && <div id="titleError" className="invalid-feedback">{error}</div>}
         </div>
         <div className="col-12 col-md-6">
           <label className="form-label" htmlFor="priority">Priority</label>

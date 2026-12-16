@@ -4,17 +4,25 @@ const priorities = {
   high: { label: 'High', badge: 'text-bg-danger' },
 }
 
-export default function TaskItem({ task }) {
+export default function TaskItem({ task, onToggle }) {
   const { label, badge } = priorities[task.priority]
 
   return (
     <li className="list-group-item d-flex justify-content-between align-items-center gap-2">
-      <div className="text-break">
-        <div>{task.title}</div>
-        {task.dueDate && (
-          <small className="text-body-secondary">Due: {task.dueDate}</small>
-        )}
-      </div>
+      <label className="d-flex align-items-center gap-3 flex-grow-1 text-break">
+        <input
+          type="checkbox"
+          className="form-check-input flex-shrink-0 m-0"
+          checked={task.completed}
+          onChange={() => onToggle(task.id)}
+        />
+        <span className={task.completed ? 'text-decoration-line-through text-body-secondary' : ''}>
+          <span className="d-block">{task.title}</span>
+          {task.dueDate && (
+            <small className="d-block text-body-secondary">Due: {task.dueDate}</small>
+          )}
+        </span>
+      </label>
       <span className={`badge ${badge}`}>{label}</span>
     </li>
   )

@@ -1,6 +1,6 @@
 import TaskItem from './TaskItem.jsx'
 
-export default function TaskList({ tasks, onToggle }) {
+export default function TaskList({ tasks, onToggle, onDelete }) {
   if (tasks.length === 0) {
     return <p className="text-center text-body-secondary mt-4">No tasks yet.</p>
   }
@@ -8,7 +8,7 @@ export default function TaskList({ tasks, onToggle }) {
   return (
     <ul className="list-group shadow-sm mt-4">
       {tasks.map((task) => (
-        <TaskItem key={task.id} task={task} onToggle={onToggle} />
+        <TaskItem key={task.id} task={task} onToggle={onToggle} onDelete={onDelete} />
       ))}
     </ul>
   )
